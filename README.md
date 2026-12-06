@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/boost-x-daily-20261205-0800/StephenC98/makefun-boost-x-1206/rank.svg)](https://make.fun/bounty/boost-x-daily-20261205-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261205-0800)
 [![reward](https://make.fun/badge/boost-x-daily-20261205-0800/StephenC98/makefun-boost-x-1206/reward.svg)](https://make.fun/bounty/boost-x-daily-20261205-0800?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261205-0800)
 
-Entry for make.fun's "Boost make.fun's newest posts on X" bounty. The entry is a quote post on X of one of
+Entry for make.fun's "Boost make.fun's newest posts on X" bounty. The entry is two quote posts on X, each of a different one of
 @makefunai's newest posts, listed in `POSTS.json`. `main.ts` checks that the list is well formed and copies it to the
 output directory.
 
