@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordweigh: type a word that weighs exactly the target</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232a1a12%27/%3E%3Cpath d=%27M4 12h24M16 6v20M8 12l-4 8h8zM24 12l-4 8h8z%27 stroke=%27%23e2b552%27 stroke-width=%272.5%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <header id="hud">
+      <div class="logo">WORD<span>WEIGH</span></div>
+      <div class="hud-box"><label>SCORE</label><b id="hud-score">0</b></div>
+      <div class="hud-box combo"><label>NEXT PERFECT</label><b id="hud-combo">×1.0</b><small id="hud-streak"></small></div>
+      <div class="hud-box"><label>ROUND</label><b id="hud-round">1</b></div>
+      <div class="hud-box"><label>TIME</label><b id="hud-time">2:30</b></div>
+      <div class="hud-box"><label>LIVES</label><span id="hud-lives"></span></div>
+      <div class="toggles">
+        <button id="toggle-sound" type="button" title="Sound on/off (F2)">SOUND ON</button>
+        <button id="toggle-motion" type="button" title="Reduce motion on/off (F4)">MOTION ON</button>
+      </div>
+    </header>
+
+    <div id="rule-banner">Type a real word that weighs <b>EXACTLY</b> the target · <span class="g">exact = PERFECT</span> · <span class="c">1-2 light = CLOSE</span> · <span class="r">too heavy or not a word = −1 life</span></div>
+    <div id="modifier-strip"></div>
+    <div id="scale-host"></div>
+    <div id="best-card" class="side-card"><label>BEST WORD SO FAR</label><div id="best-word"></div></div>
+    <div id="key-card" class="side-card"><label>LETTER WEIGHTS</label><div><i class="w-light"></i>1-2 <i class="w-medium"></i>3-4 <i class="w-heavy"></i>5-6 <i class="w-lead"></i>8-9</div></div>
+    <div id="verdict"></div>
+
+    <div id="readout">
+      <div class="readout-nums"><span class="r-label">YOUR WORD</span><b id="readout-weight">0</b><span class="r-of">/</span><b id="readout-target" class="r-target">0</b><span class="r-label">TARGET</span><span id="readout-status">Type a word</span></div>
+    </div>
+    <div id="word-line"></div>
+    <div id="equation"></div>
+
+    <div id="keyboard"></div>
+    <footer id="controls">
+      <span><kbd>A-Z</kbd> type letters</span><span><kbd>Enter</kbd> weigh</span><span><kbd>Backspace</kbd> remove</span><span><kbd>Delete</kbd> clear</span><span><kbd>Tab</kbd> new target −5 s</span><span><kbd>Esc</kbd> pause</span><span>or click the keys</span>
+    </footer>
+
+    <div id="fx-layer"></div>
+
+    <section id="pause-screen" class="screen">
+      <div class="panel"><h2 class="paused">PAUSED</h2><p class="pitch">Press <kbd>Esc</kbd> to keep weighing.</p></div>
+    </section>
+
+    <section id="title-screen" class="screen">
+      <div class="panel">
+        <h1>WORD<span>WEIGH</span></h1>
+        <p class="pitch">Type a word that weighs <em>exactly</em> the target.</p>
+        <div class="howto">
+          <h2>HOW TO PLAY</h2>
+          <ol>
+            <li><b>Every letter has a weight</b>, printed on its key below. Vowels are feathers (A, E = 1), rare letters are lead (Q, Z = 9).</li>
+            <li>The <b>iron block</b> on the left pan is the <b>target</b>. Type a real English word: the scale <b>tips with every letter</b>.</li>
+            <li>Press <kbd>Enter</kbd> to weigh it:
+              <div class="rules">
+                <span class="r-perfect">EXACT = PERFECT · 100+ pts, combo ×1.5, ×2…</span>
+                <span class="r-close">1-2 LIGHT = CLOSE · some pts</span>
+                <span class="r-bad">TOO HEAVY or NOT A WORD = −1 life</span>
+              </div>
+            </li>
+            <li>Longer words score more. <b>Modifier rounds</b> bend the weights (“E weighs double”).</li>
+          </ol>
+          <p class="meta">3 lives · 2:30 on the clock · +3 s per perfect · 3+ letters, each word once</p>
+        </div>
+        <button class="start" type="button" data-action="start">PRESS ENTER TO START</button>
+        <p id="title-best" class="best"></p>
+      </div>
+    </section>
+
+    <section id="results-screen" class="screen">
+      <div class="panel results">
+        <p id="res-reason" class="res-reason"></p>
+        <h2>THE SCALES ARE STILL</h2>
+        <div class="res-score"><label>FINAL SCORE</label><b id="res-score">0</b></div>
+        <p id="res-best" class="best"></p>
+        <div class="res-grid">
+          <div><label>BEST WORD</label><b id="res-best-word">-</b></div>
+          <div><label>PERFECT BALANCES</label><b id="res-perfects">0</b></div>
+          <div><label>BEST COMBO</label><b id="res-combo">-</b></div>
+          <div><label>ROUNDS WEIGHED</label><b id="res-rounds">0</b></div>
+        </div>
+        <button class="start" type="button" data-action="start">PLAY AGAIN (ENTER)</button>
+      </div>
+    </section>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./vendor/enable-words.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
