@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crystal Keeper: Survival</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #07060d;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #game {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        cursor: default;
+        box-shadow: 0 0 0 2px #1d1830, 0 0 48px #000;
+        outline: none;
+      }
+      #notice {
+        max-width: 560px;
+        padding: 28px 32px;
+        color: #f4ecd8;
+        background: #1a1224;
+        border: 2px solid #5a4470;
+        font: 16px/1.5 Tahoma, Verdana, sans-serif;
+      }
+      #notice h1 {
+        margin: 0 0 12px;
+        color: #7dffb0;
+        font-size: 24px;
+      }
+      #notice code {
+        color: #ffd34d;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" width="960" height="600" tabindex="0" aria-label="Crystal Keeper: Survival"></canvas>
+    <div id="notice" hidden></div>
+    <script>
+      // Browsers refuse to run JavaScript modules from a file:// page, so the game needs a local web server.
+      if (location.protocol === 'file:') {
+        var n = document.getElementById('notice');
+        n.hidden = false;
+        n.innerHTML =
+          '<h1>Crystal Keeper: Survival</h1><p>This game must be served over http, not opened as a file.</p>' +
+          '<p>In the project folder run <code>node serve.ts</code>, then open <code>http://localhost:8080</code>.</p>';
+        document.getElementById('game').style.display = 'none';
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
